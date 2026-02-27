@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LogistiSpeak · 物流英语训练营</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00c9a7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LogistiSpeak">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0f1e;
+    --ocean: #0d1f3c;
+    --teal: #00c9a7;
+    --amber: #ffb347;
+    --coral: #ff6b6b;
+    --sky: #4ecdc4;
+    --white: #f0f4f8;
+    --muted: #8899aa;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(0,201,167,0.2);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Noto Sans SC', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content:'';
+    position:fixed;
+    top:-50%;left:-50%;
+    width:200%;height:200%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(0,201,167,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(78,205,196,0.05) 0%, transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* HEADER */
+  header {
+    position: sticky; top:0; z-index:100;
+    background: rgba(10,15,30,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex; align-items:center; justify-content:space-between;
+  }
+  .logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--teal);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--amber); }
+  .progress-bar-wrap {
+    flex:1; max-width:200px; margin:0 16px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 99px; height: 6px; overflow:hidden;
+  }
+  .progress-bar-fill {
+    height:100%; border-radius:99px;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    transition: width 0.5s ease;
+  }
+  .xp-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--amber);
+    background: rgba(255,179,71,0.12);
+    border: 1px solid rgba(255,179,71,0.3);
+    padding: 4px 10px; border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  /* NAV TABS */
+  nav {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+    position: relative; z-index:1;
+  }
+  nav::-webkit-scrollbar { display:none; }
+  .tab-btn {
+    flex-shrink:0;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.82rem;
+    padding: 8px 14px;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex; align-items:center; gap:6px;
+  }
+  .tab-btn:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+  .tab-btn.active {
+    color: var(--teal);
+    background: rgba(0,201,167,0.1);
+    border-bottom: 2px solid var(--teal);
+  }
+  .tab-icon { font-size:1rem; }
+
+  /* MAIN */
+  main { padding: 20px 16px; max-width: 700px; margin: 0 auto; position:relative; z-index:1; }
+
+  /* PANEL */
+  .panel { display: none; animation: fadeUp 0.3s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(12px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 12px;
+    margin-top: 4px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    opacity:0.4;
+  }
+
+  /* VOCAB CARD */
+  .vocab-word {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .vocab-phonetic {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--sky);
+    margin-bottom: 8px;
+  }
+  .vocab-cn {
+    font-size: 1rem;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+  .vocab-sentence {
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-left: 2px solid var(--teal);
+    padding-left: 10px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .vocab-sentence .highlight { color: var(--teal); font-style:normal; font-weight:700; }
+  .btn-row { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.82rem;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items:center; gap:6px;
+  }
+  .btn:hover { border-color: var(--teal); color: var(--teal); }
+  .btn.primary {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .btn.primary:hover { background: var(--sky); }
+  .btn.amber {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(0,201,167,0.12);
+    border: 1px solid rgba(0,201,167,0.25);
+    color: var(--teal);
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  .tag.orange { background: rgba(255,179,71,0.12); border-color: rgba(255,179,71,0.25); color: var(--amber); }
+
+  /* SPEAKING PANEL */
+  .chat-box {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    height: 260px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+    display: flex; flex-direction: column; gap: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .msg { display: flex; gap: 10px; align-items: flex-start; }
+  .msg.user { flex-direction: row-reverse; }
+  .msg-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items:center; justify-content:center;
+    font-size: 1rem;
+    flex-shrink:0;
+  }
+  .msg-avatar.ai { background: rgba(0,201,167,0.2); }
+  .msg-avatar.user { background: rgba(255,179,71,0.2); }
+  .msg-bubble {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    max-width: 80%;
+  }
+  .msg.user .msg-bubble { background: rgba(0,201,167,0.15); }
+  .msg-bubble .cn { font-size:0.75rem; color: var(--muted); margin-top: 4px; }
+
+  .speak-input-row {
+    display: flex; gap: 8px;
+  }
+  .speak-input {
+    flex:1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.88rem;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .speak-input:focus { border-color: var(--teal); }
+  .speak-input::placeholder { color: var(--muted); }
+
+  .mic-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(0,201,167,0.15);
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items:center; justify-content:center;
+  }
+  .mic-btn:hover, .mic-btn.active {
+    background: var(--teal);
+    color: var(--navy);
+  }
+  .mic-btn.active { animation: pulse 1s infinite; }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 0 0 0 rgba(0,201,167,0.4); }
+    50%{ box-shadow: 0 0 0 8px rgba(0,201,167,0); }
+  }
+
+  /* GAMES */
+  .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:400px){ .game-grid { grid-template-columns: 1fr; } }
+  .game-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: center;
+  }
+  .game-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-2px);
+    background: rgba(0,201,167,0.06);
+  }
+  .game-icon { font-size: 2rem; margin-bottom: 10px; }
+  .game-name { font-weight: 700; margin-bottom: 4px; }
+  .game-desc { font-size: 0.78rem; color: var(--muted); }
+
+  /* QUIZ */
+  .quiz-question {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+  .quiz-options { display: flex; flex-direction:column; gap: 10px; }
+  .quiz-opt {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .quiz-opt:hover { border-color: var(--sky); background: rgba(78,205,196,0.08); }
+  .quiz-opt.correct { border-color: var(--teal); background: rgba(0,201,167,0.15); color: var(--teal); }
+  .quiz-opt.wrong { border-color: var(--coral); background: rgba(255,107,107,0.12); color: var(--coral); }
+  .quiz-result { text-align:center; padding: 20px; }
+  .quiz-score { font-size: 2.5rem; font-weight:900; color: var(--teal); font-family:'Space Mono',monospace; }
+
+  /* READING */
+  .reading-text {
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: #c8d8e8;
+  }
+  .reading-text .word-tap {
+    color: var(--sky);
+    border-bottom: 1px dashed var(--sky);
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .word-tooltip {
+    display: none;
+    background: var(--ocean);
+    border: 1px solid var(--teal);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    margin-top: 8px;
+    color: var(--amber);
+  }
+
+  /* STREAK / STATS */
+  .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-num { font-family:'Space Mono',monospace; font-size:1.6rem; font-weight:700; color: var(--teal); }
+  .stat-label { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+
+  /* MINI GAME: MATCH */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .match-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    text-align: center;
+    transition: all 0.2s;
+    min-height: 52px;
+    display: flex; align-items:center; justify-content:center;
+  }
+  .match-card:hover { border-color: var(--sky); }
+  .match-card.selected { border-color: var(--amber); background: rgba(255,179,71,0.1); color: var(--amber); }
+  .match-card.matched { border-color: var(--teal); background: rgba(0,201,167,0.12); color: var(--teal); opacity:0.6; pointer-events:none; }
+  .match-card.wrong { border-color: var(--coral); background: rgba(255,107,107,0.1); animation: shake 0.3s; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-4px)}
+    75%{transform:translateX(4px)}
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 20px; left:50%; transform:translateX(-50%);
+    background: var(--teal); color: var(--navy);
+    font-weight:700; font-size:0.88rem;
+    padding: 10px 22px; border-radius: 99px;
+    opacity:0; transition: opacity 0.3s;
+    z-index:999; pointer-events:none;
+  }
+  .toast.show { opacity:1; }
+
+  /* DAILY MISSION */
+  .mission-item {
+    display: flex; align-items:center; gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .mission-item:last-child { border-bottom: none; }
+  .mission-check {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items:center; justify-content:center;
+    font-size:0.8rem; flex-shrink:0;
+    transition: all 0.2s; cursor: pointer;
+  }
+  .mission-check.done { background:var(--teal); border-color:var(--teal); color: var(--navy); }
+  .mission-text { flex:1; font-size:0.85rem; }
+  .mission-xp { font-family:'Space Mono',monospace; font-size:0.75rem; color:var(--amber); }
+
+  /* ROAD MAP */
+  .roadmap { position:relative; padding-left:24px; }
+  .roadmap::before {
+    content:''; position:absolute; left:8px; top:0; bottom:0;
+    width:2px; background: linear-gradient(180deg, var(--teal), transparent);
+  }
+  .month-item {
+    position:relative; margin-bottom:20px;
+  }
+  .month-dot {
+    position:absolute; left:-20px; top:4px;
+    width:12px; height:12px; border-radius:50%;
+    background: var(--border); border:2px solid var(--muted);
+  }
+  .month-dot.active { background: var(--teal); border-color: var(--teal); box-shadow:0 0 8px var(--teal); }
+  .month-dot.done { background: var(--sky); border-color: var(--sky); }
+  .month-title { font-weight:700; font-size:0.9rem; margin-bottom:4px; }
+  .month-desc { font-size:0.78rem; color: var(--muted); line-height:1.5; }
+
+  /* AI CHAT TYPING */
+  .typing-indicator { display:flex; gap:4px; align-items:center; padding:4px 0; }
+  .typing-dot {
+    width:6px;height:6px; border-radius:50%;
+    background: var(--teal);
+    animation: typingBounce 1s infinite;
+  }
+  .typing-dot:nth-child(2){animation-delay:0.15s}
+  .typing-dot:nth-child(3){animation-delay:0.3s}
+  @keyframes typingBounce {
+    0%,60%,100%{transform:translateY(0)}
+    30%{transform:translateY(-6px)}
+  }
+
+  .scenario-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .scenario-chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 5px 12px;
+    font-size:0.78rem;
+    cursor:pointer;
+    transition:all 0.2s;
+  }
+  .scenario-chip:hover, .scenario-chip.active {
+    border-color:var(--teal); color:var(--teal);
+    background: rgba(0,201,167,0.08);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width:4px; height:4px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:rgba(0,201,167,0.3); border-radius:99px; }
+
+  /* PER-SENTENCE SPEAK BUTTONS */
+  .read-sentence {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 5px 0;
+    line-height: 1.8;
+  }
+  .sent-btn {
+    flex-shrink: 0;
+    background: rgba(0,201,167,0.1);
+    border: 1px solid rgba(0,201,167,0.3);
+    border-radius: 6px;
+    color: var(--teal);
+    font-size: 0.72rem;
+    padding: 3px 7px;
+    cursor: pointer;
+    transition: all 0.18s;
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+  .sent-btn:hover {
+    background: var(--teal);
+    color: var(--navy);
+  }
+  .sent-btn.playing {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--navy);
+    animation: pulse 0.8s infinite;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Logisti<span>Speak</span></div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="xpBar" style="width:12%"></div>
+  </div>
+  <div class="xp-badge">⚡ <span id="xpCount">120</span> 积分</div>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="switchTab('home')"><span class="tab-icon">🏠</span>首页</button>
+  <button class="tab-btn" onclick="switchTab('vocab')"><span class="tab-icon">📦</span>词汇</button>
+  <button class="tab-btn" onclick="switchTab('speaking')"><span class="tab-icon">🎙️</span>口语</button>
+  <button class="tab-btn" onclick="switchTab('reading')"><span class="tab-icon">📋</span>阅读</button>
+  <button class="tab-btn" onclick="switchTab('games')"><span class="tab-icon">🎮</span>游戏</button>
+  <button class="tab-btn" onclick="switchTab('plan')"><span class="tab-icon">🗺️</span>计划</button>
+</nav>
+
+<main>
+
+<!-- ===== HOME ===== -->
+<div id="panel-home" class="panel active">
+  <div class="section-title">📅 今日任务 · Day 3</div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="font-weight:700">今日进度</div>
+      <div style="font-family:'Space Mono',monospace;font-size:0.82rem;color:var(--teal)">1/4 完成</div>
+    </div>
+    <div class="mission-item">
+      <div class="mission-check done" onclick="toggleMission(this)">✓</div>
+      <div class="mission-text">学习 5 个新词汇</div>
+      <div class="mission-xp">+20 积分</div>
+    </div>
+    <div class="mission-item">
+      <div class="mission-check" onclick="toggleMission(this)"></div>
+      <div class="mission-text">完成口语对话练习（客户报价场景）</div>
+      <div class="mission-xp">+30 积分</div>
+    </div>
+    <div class="mission-item">
+      <div class="mission-check" onclick="toggleMission(this)"></div>
+      <div class="mission-text">玩1局配对游戏</div>
+      <div class="mission-xp">+15 积分</div>
+    </div>
+    <div class="mission-item">
+      <div class="mission-check" onclick="toggleMission(this)"></div>
+      <div class="mission-text">阅读一封货代英语邮件</div>
+      <div class="mission-xp">+25 积分</div>
+    </div>
+  </div>
+
+  <div class="section-title">📊 我的数据</div>
+  <div class="stats-grid" style="margin-bottom:14px">
+    <div class="stat-card">
+      <div class="stat-num">🔥 3</div>
+      <div class="stat-label">连续天数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">47</div>
+      <div class="stat-label">已学单词</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">120</div>
+      <div class="stat-label">总 积分</div>
+    </div>
+  </div>
+
+  <div class="section-title">💡 今日重点词汇</div>
+  <div class="card" id="homeVocabCard">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div class="vocab-word">Bill of Lading</div>
+        <div class="vocab-phonetic">/bɪl əv ˈleɪdɪŋ/</div>
+        <div class="vocab-cn">提单（B/L）</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="btn" onclick="speakWord('Bill of Lading');showToast('🔊 朗读单词')" style="border-color:var(--teal);color:var(--teal);font-size:0.75rem;padding:5px 10px">🔊 单词</button>
+        <button class="btn" onclick="speakWord('Please send me the Bill of Lading once the vessel has departed.');showToast('🔊 朗读例句')" style="border-color:var(--sky);color:var(--sky);font-size:0.75rem;padding:5px 10px">🔊 例句</button>
+      </div>
+    </div>
+    <div class="vocab-sentence">Please send me the <span class="highlight">Bill of Lading</span> once the vessel has departed.</div>
+    <div class="btn-row">
+      <button class="btn primary" onclick="switchTab('vocab')">学更多词汇 →</button>
+      <button class="btn" onclick="switchTab('speaking')">🎙️ 练口语</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VOCAB ===== -->
+<div id="panel-vocab" class="panel">
+  <div class="section-title">📦 物流核心词汇库</div>
+
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+    <button class="btn primary" onclick="filterVocab('all')">全部</button>
+    <button class="btn" onclick="filterVocab('shipping')">海运</button>
+    <button class="btn" onclick="filterVocab('customs')">清关</button>
+    <button class="btn" onclick="filterVocab('negotiation')">报价谈判</button>
+    <button class="btn" onclick="filterVocab('email')">邮件用语</button>
+  </div>
+
+  <div id="vocabList"></div>
+</div>
+
+<!-- ===== SPEAKING ===== -->
+<div id="panel-speaking" class="panel">
+  <div class="section-title">🎙️ AI 口语对话练习</div>
+
+  <div class="card" style="padding:14px">
+    <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px">选择练习场景：</div>
+    <div class="scenario-chips">
+      <div class="scenario-chip active" onclick="selectScenario(this,'quote')">📊 报价谈判</div>
+      <div class="scenario-chip" onclick="selectScenario(this,'email')">📧 邮件沟通</div>
+      <div class="scenario-chip" onclick="selectScenario(this,'customs')">🛃 清关沟通</div>
+      <div class="scenario-chip" onclick="selectScenario(this,'complaint')">⚠️ 处理投诉</div>
+    </div>
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="msg">
+      <div class="msg-avatar ai">🤖</div>
+      <div class="msg-bubble">
+        Hello! I'm your AI logistics coach. Let's practice a <strong>freight quotation</strong> scenario.<br><br>
+        I'm a customer looking for shipping rates from Shanghai to Los Angeles. Can you give me a quote?
+        <div class="cn">你好！我是你的AI物流教练。我们来练习一个报价场景。我是一个客户，想要从上海到洛杉矶的运费报价，你能给我报个价吗？</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:8px">
+    <div id="hintBox" style="font-size:0.78rem;color:var(--teal);padding:6px 10px;background:rgba(0,201,167,0.08);border-radius:8px;margin-bottom:8px">
+      💡 提示参考回复：<em>"For a 20ft container, our rate is approximately USD 1,200 all-in."</em>
+    </div>
+  </div>
+
+  <div class="speak-input-row">
+    <input class="speak-input" id="userInput" placeholder="输入你的英语回复..." onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="mic-btn" id="micBtn" onclick="toggleMic()" title="语音输入">🎤</button>
+    <button class="btn primary" onclick="sendMessage()">发送</button>
+  </div>
+
+  <div style="margin-top:12px;font-size:0.75rem;color:var(--muted);text-align:center">
+    💡 发送后AI会给你 <span style="color:var(--teal)">语法修正</span> + <span style="color:var(--amber)">更地道的表达</span>
+  </div>
+</div>
+
+<!-- ===== READING ===== -->
+<div id="panel-reading" class="panel">
+  <div class="section-title">📋 真实邮件 & 文件阅读</div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <span>📧</span>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:0.9rem">客户询价邮件</div>
+        <div style="font-size:0.75rem;color:var(--muted)">难度：中级 · 预计3分钟</div>
+      </div>
+      <button class="btn" id="speakEmailBtn" onclick="speakReadingPara('emailBody', this)" style="border-color:var(--teal);color:var(--teal);font-size:0.78rem;padding:6px 12px">🔊 逐句朗读</button>
+    </div>
+
+    <!-- 每句单独标注喇叭 -->
+    <div class="reading-text" id="emailBody">
+      <div class="read-sentence">
+        <button class="sent-btn" onclick="speakWord('Dear Sales Team')">🔊</button>
+        Dear <span class="word-tap" onclick="showTooltip('sales')">Sales Team</span>,
+      </div>
+      <br>
+      <div class="read-sentence">
+        <button class="sent-btn" onclick="speakWord('We are interested in shipping 2x20ft FCL containers from Shenzhen, China to Hamburg, Germany.')">🔊</button>
+        We are interested in shipping 2x20ft <span class="word-tap" onclick="showTooltip('fcl')">FCL</span> containers from Shenzhen, China to Hamburg, Germany.
+      </div>
+      <div class="read-sentence">
+        <button class="sent-btn" onclick="speakWord('Could you please provide us with your best all-in rates including THC and documentation fees?')">🔊</button>
+        Could you please provide us with your best <span class="word-tap" onclick="showTooltip('allin')">all-in rates</span> including <span class="word-tap" onclick="showTooltip('thc')">THC</span> and <span class="word-tap" onclick="showTooltip('doc')">documentation fees</span>?
+      </div>
+      <br>
+      <div class="read-sentence">
+        <button class="sent-btn" onclick="speakWord('We would also need to confirm the ETD from Shenzhen and ETA to Hamburg for transit time reference.')">🔊</button>
+        We would also need to confirm the <span class="word-tap" onclick="showTooltip('etd')">ETD</span> from Shenzhen and <span class="word-tap" onclick="showTooltip('eta')">ETA</span> to Hamburg for <span class="word-tap" onclick="showTooltip('transit')">transit time</span> reference.
+      </div>
+      <br>
+      <div class="read-sentence">
+        <button class="sent-btn" onclick="speakWord('Additionally, please clarify whether your rates cover cargo insurance or if this needs to be arranged separately.')">🔊</button>
+        Additionally, please clarify whether your rates cover <span class="word-tap" onclick="showTooltip('insurance')">cargo insurance</span> or if this needs to be arranged separately.
+      </div>
+      <br>
+      <div class="read-sentence">
+        <button class="sent-btn" onclick="speakWord('Best regards, John Smith, ABC Trading Company.')">🔊</button>
+        Best regards,<br>
+        John Smith<br>
+        <em style="color:var(--muted);font-size:0.8rem">ABC Trading Co.</em>
+      </div>
+    </div>
+
+    <div id="tooltipBox" class="word-tooltip"></div>
+    <div style="font-size:0.75rem;color:var(--muted);margin-top:10px;margin-bottom:10px">💡 点击 🔊 按钮朗读每一句 · 点击蓝色词汇查看中文含义</div>
+    <div class="btn-row">
+      <button class="btn primary" onclick="switchTab('speaking')">🎙️ 练习回复这封邮件</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <span>📞</span>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:0.9rem">电话沟通脚本</div>
+        <div style="font-size:0.75rem;color:var(--muted)">难度：初中级 · 预计2分钟</div>
+      </div>
+      <button class="btn" id="speakCallBtn" onclick="speakReadingPara('callBody', this)" style="border-color:var(--teal);color:var(--teal);font-size:0.78rem;padding:6px 12px">🔊 逐句朗读</button>
+    </div>
+    <div class="reading-text" id="callBody">
+      <strong style="color:var(--teal)">You (Freight Forwarder):</strong><br>
+      <div class="read-sentence">
+        <button class="sent-btn" onclick="speakWord('Good morning, this is David from XYZ Logistics.')">🔊</button>
+        "Good morning, this is David from XYZ Logistics.
+      </div>
+      <div class="read-sentence">
+        <button class="sent-btn" onclick="speakWord(&quot;I am calling regarding the shipment we discussed last week.&quot;)">🔊</button>
+        I'm calling regarding the <span class="word-tap" onclick="showTooltip('shipment')">shipment</span> we discussed last week.
+      </div>
+      <div class="read-sentence">
+        <button class="sent-btn" onclick="speakWord('I wanted to confirm that the booking has been confirmed with the shipping line.')">🔊</button>
+        I wanted to confirm that the <span class="word-tap" onclick="showTooltip('booking')">booking</span> has been confirmed with the shipping line."
+      </div>
+      <br>
+      <strong style="color:var(--amber)">Client:</strong><br>
+      <div class="read-sentence">
+        <button class="sent-btn" onclick="speakWord('Great, could you also check if the cargo is on schedule?')">🔊</button>
+        "Great, could you also check if the <span class="word-tap" onclick="showTooltip('cargo')">cargo</span> is on schedule?
+      </div>
+      <div class="read-sentence">
+        <button class="sent-btn" onclick="speakWord('We have a strict deadline at the destination port.')">🔊</button>
+        We have a strict <span class="word-tap" onclick="showTooltip('deadline')">deadline</span> at the destination port."
+      </div>
+      <br>
+      <strong style="color:var(--teal)">You:</strong><br>
+      <div class="read-sentence">
+        <button class="sent-btn" onclick="speakWord('Absolutely. I will track the vessel and send you the update by end of day.')">🔊</button>
+        "Absolutely. I'll track the vessel and send you the <span class="word-tap" onclick="showTooltip('update')">update</span> by end of day."
+      </div>
+    </div>
+    <div style="font-size:0.75rem;color:var(--muted);margin-top:10px">💡 点击每句旁边的 🔊 单独朗读，或点击右上角一次性逐句播放全文</div>
+  </div>
+</div>
+
+<!-- ===== GAMES ===== -->
+<div id="panel-games" class="panel">
+  <div class="section-title">🎮 趣味游戏 · 边玩边记</div>
+
+  <div id="gameMenu">
+    <div class="game-grid">
+      <div class="game-card" onclick="startGame('match')">
+        <div class="game-icon">🔗</div>
+        <div class="game-name">词义配对</div>
+        <div class="game-desc">英文单词配中文意思，速度越快得分越高</div>
+      </div>
+      <div class="game-card" onclick="startGame('quiz')">
+        <div class="game-icon">❓</div>
+        <div class="game-name">情景问答</div>
+        <div class="game-desc">模拟真实物流场景，选出最正确的英语表达</div>
+      </div>
+      <div class="game-card" onclick="startGame('fill')">
+        <div class="game-icon">✏️</div>
+        <div class="game-name">填空挑战</div>
+        <div class="game-desc">补全邮件和对话中缺失的关键词汇</div>
+      </div>
+      <div class="game-card" onclick="startGame('listen')">
+        <div class="game-icon">👂</div>
+        <div class="game-name">听音辨词</div>
+        <div class="game-desc">听发音选出正确单词，训练听力敏感度</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameArea" style="display:none"></div>
+</div>
+
+<!-- ===== PLAN ===== -->
+<div id="panel-plan" class="panel">
+  <div class="section-title">🗺️ 你的6个月成长路线图</div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div style="font-size:0.85rem;color:var(--muted);margin-bottom:4px">目标</div>
+    <div style="font-weight:700;font-size:1rem">国际物流英语口语流利 · 自信接单 · 独立谈判</div>
+    <div style="margin-top:8px;font-size:0.8rem;color:var(--muted)">每日学习：15-30分钟 · 重点场景：报价谈判、邮件、电话会议</div>
+  </div>
+
+  <div class="roadmap">
+    <div class="month-item">
+      <div class="month-dot active"></div>
+      <div class="month-title" style="color:var(--teal)">📦 第1个月：打地基</div>
+      <div class="month-desc">
+        核心词汇200个（运输方式、单据名称、港口术语）<br>
+        能看懂英文询价邮件 · 会回"谢谢/已收到/稍后回复"<br>
+        练习：自我介绍 + 公司介绍
+      </div>
+    </div>
+    <div class="month-item">
+      <div class="month-dot"></div>
+      <div class="month-title">📊 第2个月：报价场景</div>
+      <div class="month-desc">
+        掌握报价相关200词 · 会写正式报价邮件<br>
+        练习电话接听报价咨询 · 学会讨价还价表达<br>
+        重点句型：「Our rate is... all-in / subject to space」
+      </div>
+    </div>
+    <div class="month-item">
+      <div class="month-dot"></div>
+      <div class="month-title">📞 第3个月：电话&会议</div>
+      <div class="month-desc">
+        清晰表达时间节点、货物状态、异常情况<br>
+        Zoom/Teams会议用语 · 会说 「Let me check and get back to you」<br>
+        突破「听不懂口音」障碍
+      </div>
+    </div>
+    <div class="month-item">
+      <div class="month-dot"></div>
+      <div class="month-title">🛃 第4个月：清关&单据</div>
+      <div class="month-desc">
+        海关术语、HS Code解释、清关文件沟通<br>
+        处理货物延误、索赔等复杂情境<br>
+        能和海关/港口英文书面往来
+      </div>
+    </div>
+    <div class="month-item">
+      <div class="month-dot"></div>
+      <div class="month-title">🤝 第5个月：谈判升级</div>
+      <div class="month-desc">
+        高阶谈判技巧表达 · 处理客户投诉<br>
+        会说「We can offer a competitive rate if...」<br>
+        建立专业自信，减少依赖翻译工具
+      </div>
+    </div>
+    <div class="month-item">
+      <div class="month-dot"></div>
+      <div class="month-title">🏆 第6个月：流利实战</div>
+      <div class="month-desc">
+        模拟完整客户开发流程（询价→报价→确认→跟单）<br>
+        能独立完成80%以上英语业务沟通<br>
+        累计词汇800+，口语反应速度大幅提升
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:8px">
+    <div style="font-weight:700;margin-bottom:8px">💡 学习小贴士</div>
+    <div style="font-size:0.82rem;color:var(--muted);line-height:1.8">
+      ✅ 每天15-30分钟坚持 > 偶尔学2小时<br>
+      ✅ 遇到新词就点「🔊」反复听，模仿发音<br>
+      ✅ 把今天学的句子，明天在工作中用一次<br>
+      ✅ 用游戏模块巩固，比背单词快3倍
+    </div>
+  </div>
+</div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== TAB SWITCHING =====
+function switchTab(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  const tabs = ['home','vocab','speaking','reading','games','plan'];
+  const idx = tabs.indexOf(name);
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+  if(name === 'vocab') renderVocab('all');
+}
+
+// ===== VOCAB DATA =====
+const vocabData = [
+  { word:'Bill of Lading', ph:'/bɪl əv ˈleɪdɪŋ/', cn:'提单（B/L）', cat:'shipping', sentence:'Please send the <b>Bill of Lading</b> once the vessel departs.' },
+  { word:'FCL', ph:'/ˌef siː ˈel/', cn:'整箱货（Full Container Load）', cat:'shipping', sentence:'We need an <b>FCL</b> rate for 1x40HQ from Guangzhou.' },
+  { word:'LCL', ph:'/ˌel siː ˈel/', cn:'拼箱货（Less than Container Load）', cat:'shipping', sentence:'The shipment is too small for FCL, so we\'ll go <b>LCL</b>.' },
+  { word:'Freight Forwarder', ph:'/freɪt ˈfɔːwədə/', cn:'货运代理', cat:'shipping', sentence:'Our <b>freight forwarder</b> will handle all the customs documents.' },
+  { word:'ETD', ph:'/iː tiː diː/', cn:'预计离港时间（Estimated Time of Departure）', cat:'shipping', sentence:'The <b>ETD</b> from Shanghai is this Friday.' },
+  { word:'ETA', ph:'/iː tiː eɪ/', cn:'预计到港时间（Estimated Time of Arrival）', cat:'shipping', sentence:'The <b>ETA</b> at Los Angeles port is March 15th.' },
+  { word:'THC', ph:'/tiː eɪtʃ siː/', cn:'码头操作费（Terminal Handling Charge）', cat:'customs', sentence:'Our quote includes <b>THC</b> at origin and destination.' },
+  { word:'Customs Clearance', ph:'/ˈkʌstəmz ˈklɪərəns/', cn:'清关', cat:'customs', sentence:'We can assist with <b>customs clearance</b> at the destination port.' },
+  { word:'HS Code', ph:'/eɪtʃ es kəʊd/', cn:'商品编码', cat:'customs', sentence:'Could you provide the <b>HS code</b> for your cargo?' },
+  { word:'All-in Rate', ph:'/ɔːl ɪn reɪt/', cn:'含全部费用的运价', cat:'negotiation', sentence:'Our <b>all-in rate</b> is USD 1,500 per 20ft container.' },
+  { word:'Subject to space', ph:'/ˈsʌbdʒɪkt tə speɪs/', cn:'以舱位可订为准', cat:'negotiation', sentence:'This rate is valid until Friday, <b>subject to space</b>.' },
+  { word:'Volume discount', ph:'/ˈvɒljuːm ˈdɪskaʊnt/', cn:'批量折扣', cat:'negotiation', sentence:'We can offer a <b>volume discount</b> for regular monthly shipments.' },
+  { word:'Please be advised', ph:'/pliːz biː ədˈvaɪzd/', cn:'请注意/特此告知（邮件用语）', cat:'email', sentence:'<b>Please be advised</b> that the vessel has been delayed by 2 days.' },
+  { word:'As per our discussion', ph:'/æz pɜː aʊə dɪˈskʌʃ(ə)n/', cn:'如我们所讨论（邮件用语）', cat:'email', sentence:'<b>As per our discussion</b>, I\'m attaching the revised quotation.' },
+  { word:'Kindly revert', ph:'/ˈkaɪndli rɪˈvɜːt/', cn:'请回复（邮件用语）', cat:'email', sentence:'<b>Kindly revert</b> with your confirmation at your earliest convenience.' },
+  { word:'Transit time', ph:'/ˈtrænzɪt taɪm/', cn:'运输时效', cat:'shipping', sentence:'The standard <b>transit time</b> to Hamburg is 28-30 days.' },
+  { word:'Cargo insurance', ph:'/ˈkɑːɡəʊ ɪnˈʃʊərəns/', cn:'货物保险', cat:'shipping', sentence:'Do you need <b>cargo insurance</b> included in the shipment?' },
+  { word:'Demurrage', ph:'/dɪˈmʌrɪdʒ/', cn:'滞港费', cat:'customs', sentence:'We need to clear the cargo quickly to avoid <b>demurrage</b> charges.' },
+];
+
+let currentVocabFilter = 'all';
+function filterVocab(cat) {
+  currentVocabFilter = cat;
+  renderVocab(cat);
+}
+
+function renderVocab(cat) {
+  const list = document.getElementById('vocabList');
+  if(!list) return;
+  const filtered = cat === 'all' ? vocabData : vocabData.filter(v => v.cat === cat);
+  list.innerHTML = filtered.map((v,i) => {
+    const safeWord = v.word.replace(/'/g,"\\'");
+    const safeSentence = v.sentence.replace(/'/g,"\\'").replace(/<[^>]+>/g,'');
+    return `
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div class="vocab-word">${v.word}</div>
+          <div class="vocab-phonetic">${v.ph}</div>
+          <div class="vocab-cn">${v.cn}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+          <button class="btn" onclick="speakWord('${safeWord}');showToast('🔊 朗读单词')" style="font-size:0.75rem;padding:5px 10px" title="朗读单词">🔊 单词</button>
+          <button class="btn" onclick="speakWord('${safeSentence}');showToast('🔊 朗读例句')" style="font-size:0.75rem;padding:5px 10px;border-color:var(--sky);color:var(--sky)" title="朗读例句">🔊 例句</button>
+        </div>
+      </div>
+      <div class="vocab-sentence">${v.sentence}</div>
+      <div style="margin-top:8px">
+        <span class="tag ${v.cat==='negotiation'||v.cat==='email'?'orange':''}">${catLabel(v.cat)}</span>
+      </div>
+    </div>
+  `}).join('');
+}
+
+function catLabel(cat) {
+  const m = {shipping:'🚢 海运',customs:'🛃 清关',negotiation:'💼 报价谈判',email:'📧 邮件用语'};
+  return m[cat]||cat;
+}
+
+// ===== SPEECH SYNTHESIS (有情感的真人语音) =====
+let preferredVoice = null;
+
+function initVoices() {
+  if(!window.speechSynthesis) return;
+  const voices = window.speechSynthesis.getVoices();
+  // 优先选择最自然的英语女声
+  preferredVoice = voices.find(v => v.lang==='en-US' && v.name.includes('Samantha'))
+    || voices.find(v => v.lang==='en-US' && v.name.includes('Karen'))
+    || voices.find(v => v.lang==='en-US' && v.name.includes('Google US English'))
+    || voices.find(v => v.lang==='en-US' && v.name.includes('Google'))
+    || voices.find(v => v.lang.startsWith('en-') && !v.name.includes('Microsoft'));
+}
+
+if(window.speechSynthesis) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = initVoices;
+  initVoices();
+}
+
+// 根据文本类型智能调节情感参数
+function getExpressiveParams(text) {
+  const t = text.toLowerCase();
+  // 问句 — 语调上扬，稍快
+  if(t.includes('?') || t.includes('can you') || t.includes('could you') || t.includes('would you')) {
+    return { rate: 0.96, pitch: 1.18, volume: 1.0 };
+  }
+  // 感叹/积极 — 活跃，有热情
+  if(t.includes('great') || t.includes('perfect') || t.includes('excellent') || t.includes('hello') || t.includes('hi ')) {
+    return { rate: 1.02, pitch: 1.12, volume: 1.0 };
+  }
+  // 道歉/严肃 — 放慢，低沉
+  if(t.includes('sorry') || t.includes('apologize') || t.includes('delay') || t.includes('unfortunately')) {
+    return { rate: 0.84, pitch: 0.92, volume: 0.95 };
+  }
+  // 专业陈述/报价 — 清晰，稳重
+  if(t.includes('rate') || t.includes('usd') || t.includes('quote') || t.includes('please be advised')) {
+    return { rate: 0.88, pitch: 1.0, volume: 1.0 };
+  }
+  // 短词汇（单词学习）— 慢速清晰
+  if(text.split(' ').length <= 4) {
+    return { rate: 0.78, pitch: 1.05, volume: 1.0 };
+  }
+  // 默认：自然语速
+  return { rate: 0.92, pitch: 1.04, volume: 1.0 };
+}
+
+function speakWord(text, onEnd) {
+  if(!window.speechSynthesis) { showToast('您的浏览器不支持语音'); return; }
+  window.speechSynthesis.cancel();
+  // 清理HTML标签
+  const clean = text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const utter = new SpeechSynthesisUtterance(clean);
+  utter.lang = 'en-US';
+  const p = getExpressiveParams(clean);
+  utter.rate = p.rate;
+  utter.pitch = p.pitch;
+  utter.volume = p.volume;
+  if(preferredVoice) utter.voice = preferredVoice;
+  if(onEnd) utter.onend = onEnd;
+  window.speechSynthesis.speak(utter);
+}
+
+// 连续朗读多句，每句之间有停顿（模拟真人换气）
+function speakSequence(sentences, idx, btn) {
+  if(idx >= sentences.length) {
+    if(btn) { btn.textContent = '🔊'; btn.style.color = ''; }
+    return;
+  }
+  const clean = sentences[idx].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  if(!clean) { speakSequence(sentences, idx+1, btn); return; }
+  if(btn) { btn.textContent = '⏸'; btn.style.color = 'var(--amber)'; }
+  const utter = new SpeechSynthesisUtterance(clean);
+  utter.lang = 'en-US';
+  const p = getExpressiveParams(clean);
+  utter.rate = p.rate;
+  utter.pitch = p.pitch;
+  utter.volume = p.volume;
+  if(preferredVoice) utter.voice = preferredVoice;
+  utter.onend = () => {
+    // 句子间停顿 350ms，模拟真人换气
+    setTimeout(() => speakSequence(sentences, idx+1, btn), 350);
+  };
+  window.speechSynthesis.speak(utter);
+}
+
+// 朗读词汇例句（单词 + 例句）
+function speakVocabFull(word, sentence) {
+  const clean = sentence.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  speakSequence([word, clean], 0, null);
+  showToast('🔊 朗读单词和例句...');
+}
+
+// 朗读阅读段落（逐句）
+function speakReadingPara(paraId, btnEl) {
+  const el = document.getElementById(paraId);
+  if(!el) return;
+  if(window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    if(btnEl) { btnEl.textContent='🔊'; btnEl.style.color=''; }
+    return;
+  }
+  // 按句号/问号/感叹号分句
+  const raw = el.innerHTML.replace(/<br\s*\/?>/gi, '. ');
+  const text = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g,' ').trim();
+  // 分句
+  const sents = text.split(/(?<=[.?!])\s+/).filter(s => s.trim().length > 2);
+  showToast('🔊 正在逐句朗读...');
+  speakSequence(sents, 0, btnEl);
+}
+
+// ===== TOOLTIP =====
+const tooltips = {
+  sales: 'Sales Team = 销售团队',
+  fcl: 'FCL = Full Container Load，整箱货',
+  allin: 'All-in rates = 含全部费用的综合运价',
+  thc: 'THC = Terminal Handling Charge，码头操作费',
+  doc: 'Documentation fees = 文件费',
+  etd: 'ETD = Estimated Time of Departure，预计离港时间',
+  eta: 'ETA = Estimated Time of Arrival，预计到港时间',
+  transit: 'Transit time = 运输时效/在途时间',
+  insurance: 'Cargo insurance = 货物保险',
+  shipment: 'Shipment = 一批货物/发货',
+  booking: 'Booking = 订舱',
+  cargo: 'Cargo = 货物',
+  deadline: 'Deadline = 截止日期',
+  update: 'Update = 最新状态/进展',
+};
+function showTooltip(key) {
+  const box = document.getElementById('tooltipBox');
+  box.textContent = '📖 ' + (tooltips[key]||key);
+  box.style.display = 'block';
+  speakWord(key);
+  setTimeout(()=>{ box.style.display='none'; }, 3000);
+}
+
+// ===== CHAT AI =====
+let scenario = 'quote';
+const scenarioData = {
+  quote: {
+    first: "Hello! Let's practice a freight quotation scenario. I'm a customer looking for shipping rates from Shanghai to Los Angeles. Can you give me a quote?",
+    firstCn: "你好！我们来练习报价场景。我是客户，想要上海到洛杉矶的运费，你能报价吗？",
+    hint: "💡 参考：\"For a 20ft container, our all-in rate is approximately USD 1,200, subject to space.\"",
+    replies: [
+      { trigger:['rate','price','usd','cost','1200','1500'], msg:"That sounds reasonable. Does this include THC at origin? And what's the transit time to LA?", cn:"听起来合理。这包括起运地的码头费吗？到洛杉矶的运输时效是多少？" },
+      { trigger:[], msg:"Could you be more specific? I need the all-in rate including all surcharges.", cn:"能更具体吗？我需要包含所有附加费的综合运价。" }
+    ]
+  },
+  email: {
+    first: "I just received an inquiry for 2x20ft FCL from Shenzhen to Hamburg. Can you help me draft a professional reply?",
+    firstCn: "我刚收到一份深圳到汉堡2x20英尺整箱的询价。你能帮我起草一封专业的回复邮件吗？",
+    hint: "💡 参考：\"Dear Mr. Smith, Thank you for your inquiry. Please find our quotation as follows...\"",
+    replies: [
+      { trigger:['dear','thank','quotation','rate'], msg:"Good start! Don't forget to mention the validity of the quotation and the ETD.", cn:"开头不错！别忘了注明报价的有效期和预计离港时间。" },
+      { trigger:[], msg:"Try to start with a professional greeting like: 'Dear Mr. Smith, Thank you for reaching out to us.'", cn:"试着用专业的问候语开始，例如：'亲爱的史密斯先生，感谢您联系我们。'" }
+    ]
+  },
+  customs: {
+    first: "The cargo arrived at the port but customs is requesting more documents. How would you communicate this to the client?",
+    firstCn: "货物到港了，但海关需要更多文件。你会怎么和客户沟通这个情况？",
+    hint: "💡 参考：\"Please be advised that customs requires the original invoice and packing list for clearance.\"",
+    replies: [
+      { trigger:['advised','require','document','invoice','customs'], msg:"Good communication! Also ask them to provide documents within 24 hours to avoid demurrage.", cn:"沟通得好！还要让他们在24小时内提供文件，以避免产生滞港费。" },
+      { trigger:[], msg:"Try using formal language like: 'Please be advised that customs authorities have requested additional documentation.'", cn:"尝试用正式语言，比如：'请注意，海关当局要求提供额外文件。'" }
+    ]
+  },
+  complaint: {
+    first: "Our client is very upset because the shipment was delayed by 5 days. How would you handle this situation professionally?",
+    firstCn: "我们的客户非常不高兴，因为货物晚了5天。你会如何专业地处理这个情况？",
+    hint: "💡 参考：\"I sincerely apologize for the delay. Let me investigate immediately and update you within 2 hours.\"",
+    replies: [
+      { trigger:['apologize','sorry','investigate','update','immediately'], msg:"Well handled! Offer compensation if applicable, and always provide a timeline for resolution.", cn:"处理得很好！如果合适，可以提供补偿，并始终提供解决时间表。" },
+      { trigger:[], msg:"Start with an apology: 'I sincerely apologize for the inconvenience caused by this delay.'", cn:"以道歉开始：'我真诚地为此次延误带来的不便道歉。'" }
+    ]
+  }
+};
+
+function selectScenario(el, sc) {
+  document.querySelectorAll('.scenario-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  scenario = sc;
+  const d = scenarioData[sc];
+  const box = document.getElementById('chatBox');
+  box.innerHTML = `
+    <div class="msg">
+      <div class="msg-avatar ai">🤖</div>
+      <div class="msg-bubble">${d.first}<div class="cn">${d.firstCn}</div></div>
+    </div>`;
+  document.getElementById('hintBox').innerHTML = d.hint;
+  speakWord(d.first);
+}
+
+function sendMessage() {
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if(!text) return;
+  const box = document.getElementById('chatBox');
+
+  // User message
+  box.innerHTML += `
+    <div class="msg user">
+      <div class="msg-avatar user">👤</div>
+      <div class="msg-bubble">${text}</div>
+    </div>`;
+  input.value = '';
+
+  // Typing
+  const typingId = 'typing_' + Date.now();
+  box.innerHTML += `
+    <div class="msg" id="${typingId}">
+      <div class="msg-avatar ai">🤖</div>
+      <div class="msg-bubble"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>
+    </div>`;
+  box.scrollTop = box.scrollHeight;
+
+  setTimeout(() => {
+    document.getElementById(typingId)?.remove();
+    const d = scenarioData[scenario];
+    const lc = text.toLowerCase();
+    let reply = d.replies.find(r => r.trigger.length > 0 && r.trigger.some(t => lc.includes(t))) || d.replies[d.replies.length-1];
+
+    // Feedback
+    const feedback = generateFeedback(text);
+
+    box.innerHTML += `
+      <div class="msg">
+        <div class="msg-avatar ai">🤖</div>
+        <div class="msg-bubble">
+          ${reply.msg}
+          <div class="cn">${reply.cn}</div>
+          ${feedback}
+        </div>
+      </div>`;
+    box.scrollTop = box.scrollHeight;
+    speakWord(reply.msg);
+    addXP(30);
+  }, 1500);
+}
+
+function generateFeedback(text) {
+  const hasGreeting = /dear|hello|hi|good/i.test(text);
+  const hasProfessional = /please|kindly|regarding|would|could|appreciate/i.test(text);
+  const wordCount = text.split(' ').length;
+
+  let tips = [];
+  if(!hasGreeting && wordCount < 5) tips.push('💡 <span style="color:var(--amber)">加分建议：</span>可以先加个专业问候语');
+  if(!hasProfessional) tips.push('💡 <span style="color:var(--sky)">更地道表达：</span>试试用 "Please be advised" 或 "Kindly note"');
+  if(wordCount >= 8) tips.push('✅ <span style="color:var(--teal)">句子长度很好！</span>意思表达清晰');
+
+  return tips.length ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.78rem;line-height:1.7">${tips.join('<br>')}</div>` : '';
+}
+
+// ===== MIC =====
+let isRecording = false;
+function toggleMic() {
+  const btn = document.getElementById('micBtn');
+  if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    showToast('⚠️ 您的浏览器不支持语音识别，请用Chrome'); return;
+  }
+  if(isRecording) {
+    isRecording = false;
+    btn.classList.remove('active');
+    btn.textContent = '🎤';
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new SR();
+  rec.lang = 'en-US';
+  rec.start();
+  isRecording = true;
+  btn.classList.add('active');
+  btn.textContent = '⏹️';
+  showToast('🎤 正在录音...');
+  rec.onresult = (e) => {
+    document.getElementById('userInput').value = e.results[0][0].transcript;
+    isRecording = false;
+    btn.classList.remove('active');
+    btn.textContent = '🎤';
+  };
+  rec.onerror = () => {
+    isRecording = false;
+    btn.classList.remove('active');
+    btn.textContent = '🎤';
+    showToast('语音识别失败，请重试');
+  };
+}
+
+// ===== GAMES =====
+const matchPairs = [
+  {en:'Bill of Lading', cn:'提单'},
+  {en:'FCL', cn:'整箱货'},
+  {en:'LCL', cn:'拼箱货'},
+  {en:'ETA', cn:'预计到港时间'},
+  {en:'THC', cn:'码头操作费'},
+  {en:'Demurrage', cn:'滞港费'},
+];
+
+const quizQuestions = [
+  {
+    q: "A customer asks for the shipping cost. What's the most professional way to respond?",
+    cn: "客户询问运费，最专业的回答是？",
+    opts: [
+      "Our all-in rate for a 20ft container is USD 1,200, subject to space and valid until Friday.",
+      "It's about 1200 dollars maybe.",
+      "I will check later.",
+      "The price is expensive."
+    ],
+    correct: 0
+  },
+  {
+    q: "The shipment is delayed. How do you inform the client?",
+    cn: "货物延误了，你如何通知客户？",
+    opts: [
+      "Delay happen, sorry.",
+      "Please be advised that the vessel has been delayed by 3 days due to port congestion. The revised ETA is March 18th.",
+      "Your goods are late.",
+      "We have a problem with your shipment."
+    ],
+    correct: 1
+  },
+  {
+    q: "What does 'all-in rate' mean in freight forwarding?",
+    cn: "在货运中，'all-in rate'是什么意思？",
+    opts: [
+      "Just the ocean freight",
+      "A rate that includes all charges and surcharges",
+      "Insurance only",
+      "Customs duties"
+    ],
+    correct: 1
+  },
+  {
+    q: "How do you politely ask for a reply to your email?",
+    cn: "如何礼貌地请求对方回复邮件？",
+    opts: [
+      "Reply me now.",
+      "Kindly revert at your earliest convenience.",
+      "Why no reply?",
+      "Please reply fast."
+    ],
+    correct: 1
+  }
+];
+
+const fillBlanks = [
+  { sentence: "Our _____ for a 40HQ container is USD 2,800 all-in.", answer: "rate", hint: "运价/报价" },
+  { sentence: "The cargo will depart on Friday. The _____ to Los Angeles is 14 days.", answer: "transit time", hint: "运输时效" },
+  { sentence: "Please send the original _____ once the goods have been shipped.", answer: "Bill of Lading", hint: "提单" },
+];
+
+let matchSelected = [];
+let matchMatched = 0;
+let quizIndex = 0;
+let quizScore = 0;
+let fillIndex = 0;
+
+function startGame(type) {
+  document.getElementById('gameMenu').style.display = 'none';
+  const area = document.getElementById('gameArea');
+  area.style.display = 'block';
+
+  if(type === 'match') startMatch(area);
+  else if(type === 'quiz') startQuiz(area);
+  else if(type === 'fill') startFill(area);
+  else if(type === 'listen') startListen(area);
+}
+
+function backToGameMenu() {
+  document.getElementById('gameMenu').style.display = 'block';
+  document.getElementById('gameArea').style.display = 'none';
+  document.getElementById('gameArea').innerHTML = '';
+  matchSelected = []; matchMatched = 0;
+}
+
+function startMatch(area) {
+  matchSelected = []; matchMatched = 0;
+  const items = [...matchPairs.map(p=>({text:p.en,type:'en',pair:p.en})), ...matchPairs.map(p=>({text:p.cn,type:'cn',pair:p.en}))];
+  // shuffle
+  items.sort(()=>Math.random()-0.5);
+
+  area.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="section-title" style="margin:0">🔗 词义配对</div>
+      <button class="btn" onclick="backToGameMenu()">← 返回</button>
+    </div>
+    <div style="font-size:0.8rem;color:var(--muted);margin-bottom:12px">点击英文词，再点击对应中文翻译</div>
+    <div class="match-grid" id="matchGrid">
+      ${items.map((item,i)=>`<div class="match-card" onclick="matchClick(this,'${item.type}','${item.pair.replace(/'/g,"\\'")}','${item.text.replace(/'/g,"\\'")}',${i})">${item.text}</div>`).join('')}
+    </div>
+    <div id="matchStatus" style="text-align:center;margin-top:16px;font-size:0.85rem;color:var(--muted)">已匹配: 0 / ${matchPairs.length}</div>
+  `;
+}
+
+function matchClick(el, type, pair, text, idx) {
+  if(el.classList.contains('matched')) return;
+  if(matchSelected.length === 0) {
+    el.classList.add('selected');
+    matchSelected.push({el, type, pair, text, idx});
+  } else if(matchSelected.length === 1) {
+    if(matchSelected[0].idx === idx) { el.classList.remove('selected'); matchSelected=[]; return; }
+    if(matchSelected[0].type === type) {
+      matchSelected[0].el.classList.remove('selected');
+      el.classList.add('selected');
+      matchSelected = [{el, type, pair, text, idx}];
+      return;
+    }
+    // Check match
+    if(matchSelected[0].pair === pair) {
+      matchSelected[0].el.classList.remove('selected');
+      matchSelected[0].el.classList.add('matched');
+      el.classList.add('matched');
+      matchMatched++;
+      document.getElementById('matchStatus').textContent = `已匹配: ${matchMatched} / ${matchPairs.length}`;
+      matchSelected = [];
+      addXP(10);
+      if(matchMatched === matchPairs.length) {
+        setTimeout(()=>{ showToast('🎉 全部配对成功！+60 积分'); }, 200);
+      }
+    } else {
+      el.classList.add('wrong');
+      matchSelected[0].el.classList.add('wrong');
+      setTimeout(()=>{
+        el.classList.remove('wrong','selected');
+        matchSelected[0].el.classList.remove('wrong','selected');
+        matchSelected=[];
+      }, 600);
+    }
+  }
+}
+
+function startQuiz(area) {
+  quizIndex = 0; quizScore = 0;
+  renderQuiz(area);
+}
+
+function renderQuiz(area) {
+  if(quizIndex >= quizQuestions.length) {
+    area.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div class="section-title" style="margin:0">❓ 情景问答</div>
+        <button class="btn" onclick="backToGameMenu()">← 返回</button>
+      </div>
+      <div class="card quiz-result">
+        <div style="font-size:1rem;margin-bottom:8px">你的得分</div>
+        <div class="quiz-score">${quizScore}/${quizQuestions.length}</div>
+        <div style="font-size:0.85rem;color:var(--muted);margin-top:8px">${quizScore>=3?'🎉 非常棒！物流英语表达很专业！':'💪 继续练习，你会越来越好！'}</div>
+        <div class="btn-row" style="justify-content:center;margin-top:16px">
+          <button class="btn primary" onclick="startQuiz(document.getElementById('gameArea'))">再来一次</button>
+          <button class="btn" onclick="backToGameMenu()">返回游戏</button>
+        </div>
+      </div>`;
+    addXP(quizScore * 15);
+    return;
+  }
+  const q = quizQuestions[quizIndex];
+  area.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="section-title" style="margin:0">❓ 情景问答 ${quizIndex+1}/${quizQuestions.length}</div>
+      <button class="btn" onclick="backToGameMenu()">← 返回</button>
+    </div>
+    <div class="card">
+      <div class="quiz-question">${q.q}<div style="font-size:0.78rem;color:var(--muted);font-weight:400;margin-top:4px">${q.cn}</div></div>
+      <div class="quiz-options">
+        ${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz(this,${i},${q.correct})">${o}</button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function answerQuiz(el, chosen, correct) {
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.style.pointerEvents='none');
+  if(chosen === correct) {
+    el.classList.add('correct');
+    quizScore++;
+    showToast('✅ 正确！+15 积分');
+  } else {
+    el.classList.add('wrong');
+    document.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
+    showToast('❌ 下次加油！');
+  }
+  setTimeout(()=>{ quizIndex++; renderQuiz(document.getElementById('gameArea')); }, 1200);
+}
+
+function startFill(area) {
+  fillIndex = 0;
+  renderFill(area);
+}
+
+function renderFill(area) {
+  if(fillIndex >= fillBlanks.length) {
+    area.innerHTML = `
+      <div class="card" style="text-align:center;padding:30px">
+        <div style="font-size:2rem">🎉</div>
+        <div style="font-weight:700;font-size:1.1rem;margin:10px 0">全部完成！</div>
+        <div style="font-size:0.85rem;color:var(--muted)">+45 积分 已获得</div>
+        <div class="btn-row" style="justify-content:center;margin-top:16px">
+          <button class="btn primary" onclick="startFill(document.getElementById('gameArea'))">再练一次</button>
+          <button class="btn" onclick="backToGameMenu()">返回</button>
+        </div>
+      </div>`;
+    addXP(45); return;
+  }
+  const f = fillBlanks[fillIndex];
+  const parts = f.sentence.split('_____');
+  area.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="section-title" style="margin:0">✏️ 填空挑战 ${fillIndex+1}/${fillBlanks.length}</div>
+      <button class="btn" onclick="backToGameMenu()">← 返回</button>
+    </div>
+    <div class="card">
+      <div style="font-size:0.95rem;line-height:2;margin-bottom:16px">
+        ${parts[0]}<input id="fillInput" style="background:rgba(0,201,167,0.1);border:1px solid var(--teal);border-radius:6px;padding:4px 10px;color:white;font-size:0.9rem;width:160px;outline:none" placeholder="${f.hint}">${parts[1]||''}
+      </div>
+      <button class="btn primary" onclick="checkFill('${f.answer.replace(/'/g,"\\'")}')">确认答案</button>
+    </div>
+    <div id="fillFeedback"></div>`;
+  document.getElementById('fillInput').focus();
+}
+
+function checkFill(answer) {
+  const val = document.getElementById('fillInput').value.trim().toLowerCase();
+  const fb = document.getElementById('fillFeedback');
+  if(val === answer.toLowerCase()) {
+    fb.innerHTML = `<div class="card" style="border-color:var(--teal);color:var(--teal)">✅ 正确！</div>`;
+    showToast('✅ 正确！+15 积分'); addXP(15);
+    setTimeout(()=>{ fillIndex++; renderFill(document.getElementById('gameArea')); }, 1000);
+  } else {
+    fb.innerHTML = `<div class="card" style="border-color:var(--coral);color:var(--coral)">❌ 正确答案是：<strong>${answer}</strong></div>`;
+    setTimeout(()=>{ fillIndex++; renderFill(document.getElementById('gameArea')); }, 1500);
+  }
+}
+
+function startListen(area) {
+  const words = vocabData.slice(0,6);
+  let listenIdx = 0;
+
+  function renderListen() {
+    if(listenIdx >= words.length) {
+      area.innerHTML = `
+        <div class="card" style="text-align:center;padding:30px">
+          <div style="font-size:2rem">👂</div>
+          <div style="font-weight:700;font-size:1.1rem;margin:10px 0">听力练习完成！</div>
+          <button class="btn primary" onclick="backToGameMenu()" style="margin-top:12px">返回游戏</button>
+        </div>`;
+      addXP(30); return;
+    }
+    const w = words[listenIdx];
+    const opts = [w.cn, ...words.filter((_,i)=>i!==listenIdx).slice(0,3).map(x=>x.cn)].sort(()=>Math.random()-0.5);
+    area.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div class="section-title" style="margin:0">👂 听音辨词 ${listenIdx+1}/${words.length}</div>
+        <button class="btn" onclick="backToGameMenu()">← 返回</button>
+      </div>
+      <div class="card" style="text-align:center;padding:24px">
+        <div style="font-size:0.85rem;color:var(--muted);margin-bottom:16px">点击播放，然后选择你听到的词汇的中文意思</div>
+        <button class="btn amber" onclick="speakWord('${w.word}')" style="margin:0 auto 20px;display:block;font-size:1rem;padding:12px 28px">🔊 播放</button>
+        <div class="quiz-options">
+          ${opts.map(o=>`<button class="quiz-opt" onclick="listenAnswer(this,'${o.replace(/'/g,"\\'")}','${w.cn.replace(/'/g,"\\'")}')">${o}</button>`).join('')}
+        </div>
+      </div>`;
+    speakWord(w.word);
+  }
+
+  window.listenAnswer = function(el, chosen, correct) {
+    document.querySelectorAll('.quiz-opt').forEach(b=>b.style.pointerEvents='none');
+    if(chosen === correct) { el.classList.add('correct'); showToast('✅ 正确！'); addXP(10); }
+    else { el.classList.add('wrong'); document.querySelectorAll('.quiz-opt').forEach(b=>{ if(b.textContent===correct) b.classList.add('correct'); }); showToast('❌ 注意听！'); }
+    setTimeout(()=>{ listenIdx++; renderListen(); }, 1000);
+  };
+
+  renderListen();
+}
+
+// ===== XP =====
+let xp = 120;
+function addXP(amount) {
+  xp += amount;
+  document.getElementById('xpCount').textContent = xp;
+  const bar = document.getElementById('xpBar');
+  bar.style.width = Math.min(100, (xp % 500) / 5) + '%';
+}
+
+// ===== MISSION =====
+function toggleMission(el) {
+  el.classList.toggle('done');
+  if(el.classList.contains('done')) {
+    el.textContent = '✓';
+    addXP(20);
+    showToast('✅ 任务完成！+20 积分');
+  } else {
+    el.textContent = '';
+  }
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+</script>
+<script>
+if('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/logistics-english/sw.js')
+      .then(reg => console.log('SW registered'))
+      .catch(err => console.log('SW error', err));
+  });
+}
+</script>
+</body>
+</html>
